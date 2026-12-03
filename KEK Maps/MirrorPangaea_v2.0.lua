@@ -6,11 +6,12 @@
 -- (choices are ordered by distance, then by the smaller of a plot and its twin).
 CSQ_VALUES = {
 	{"Poor", "City states get little: at most 1 food resource within 2 tiles. Always at most 1 luxury (Mercantile 2)."},
-	{"Normal", "The map's own city states. Always at most 1 luxury within 3 tiles (Mercantile 2)."},
-	{"Rich", "City states worth taking: at least 4 food resources within 2 tiles. Always at most 1 luxury (Mercantile 2)."},
+	{"Game's normal", "The city states as the game makes them. Always at most 1 luxury within 3 tiles (Mercantile 2)."},
+	{"Not terrible", "No hopeless city states: at least 3 food resources within 2 tiles. Always at most 1 luxury (Mercantile 2)."},
+	{"Good", "Every city state gets extra food resources within 2 tiles: 3 extra, 2 if it is on the coast or fresh water, 1 if both. Always at most 1 luxury (Mercantile 2)."},
 };
 function CSQ_OptionDef()
-	return {Name = "City states", Values = CSQ_VALUES, DefaultValue = 2, SortPriority = 99};
+	return {Name = "City states", Values = CSQ_VALUES, DefaultValue = 2, SortPriority = 99};	-- maps may set their own default
 end
 
 function CSQ_Level()
@@ -18,7 +19,7 @@ function CSQ_Level()
 	local ok, n = pcall(function() return #GetMapScriptInfo().CustomOptions end);
 	if not ok or n == nil or n < 1 then return 2 end
 	local v = Map.GetCustomOption(n);
-	if v == nil or v < 1 or v > 3 then return 2 end
+	if v == nil or v < 1 or v > 4 then return 2 end
 	return v;
 end
 
@@ -36,7 +37,7 @@ function CSQ_Trait(id)
 end
 
 function CSQ_Run(level, twinOf)
-	-- level 1 poor / 2 normal / 3 rich; twinOf(plotIndex) -> mirror twin index or nil
+	-- level 1 poor / 2 normal / 3 not terrible / 4 good; twinOf(plotIndex) -> mirror twin index or nil
 	local iW, iH = Map.GetGridSize();
 	local function Idx(p) return p:GetY() * iW + p:GetX() end
 	local function Key(i)
@@ -171,8 +172,27 @@ function CSQ_Run(level, twinOf)
 					if e[2] <= 2 and IsFood(e[1]:GetResourceType(-1)) then food = food + 1 end
 				end
 				for _, e in ipairs(around) do
-					if food >= 4 then break end
+					if food >= 3 then break end	-- 1.9 t6 (user): Rich = 3 food (was 4)
 					if e[2] <= 2 and not NearMajor(e[1]) then
+						local r = FoodFor(e[1]);
+						if r ~= nil then Set(e[1], r, 1); food = food + 1; log.foodOn = log.foodOn + 1 end
+					end
+				end
+			elseif level == 4 then
+				-- "Good" (user, 1.9 t23): extra food on top of what is there: 3, 2 when on
+				-- the coast or fresh water, 1 when both. Nearest tiles first (ring 3 if 1-2 are full).
+				local extra = 3;
+				if sp:IsCoastalLand() then extra = extra - 1 end
+				if sp:IsFreshWater() then extra = extra - 1 end
+				-- and never less than "Not terrible": at least 3 food within 2 tiles
+				local food = 0;
+				for _, e in ipairs(around) do
+					if e[2] <= 2 and IsFood(e[1]:GetResourceType(-1)) then food = food + 1 end
+				end
+				local want = math.max(3, food + extra);
+				for _, e in ipairs(around) do
+					if food >= want then break end
+					if not NearMajor(e[1]) then
 						local r = FoodFor(e[1]);
 						if r ~= nil then Set(e[1], r, 1); food = food + 1; log.foodOn = log.foodOn + 1 end
 					end
@@ -306,7 +326,7 @@ function GetMapScriptInfo()
 	end
 	table.insert(options, CSQ_OptionDef());	-- always last (CSQ_Level reads the last option)
 	return {
-		Name = "Mirror Map: Pangaea 1.8",
+		Name = "Mirror Map: Pangaea 2.0",
 		Description = "One big continent cut in half by a mirror line, one team per half. No divider: the halves run into each other across a wide middle. Resources spread evenly over the whole land. Wraps east-west: small islands across the ocean link the coastal starts at the back ends. Every capital gets Horses, Iron, Coal and Aluminium within 3 tiles.",
 		IconAtlas = "WORLDTYPE_ATLAS_2",
 		IconIndex = 0,

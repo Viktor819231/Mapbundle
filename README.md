@@ -1,21 +1,21 @@
-# KEK map bundle 1.8
+# KEK map bundle 2.0
 
 Fair map scripts for Civilization V: Brave New World multiplayer (made for KEK Mod, also work without it).
 
 ## Download
 
-Get **KEK-Maps-1.8.zip** from the [Releases](../../releases) page (older versions are there too), or *Code → Download ZIP*.
+Get **KEK-Maps-2.0.zip** from the [Releases](../../releases) page (older versions are there too), or *Code → Download ZIP*.
 
 ## Install
 
 1. Unzip. You get a folder **KEK Maps**.
 2. Put it in `Steam\steamapps\common\Sid Meier's Civilization V\Assets\Maps\`
-   so you have `Assets\Maps\KEK Maps\MirrorSkirmish_v1.8.lua` and so on.
+   so you have `Assets\Maps\KEK Maps\MirrorSkirmish_v2.0.lua` and so on.
 3. Start Civ V. The maps are in the map list.
 
 **Every player in the game needs the same files.**
 
-Every file and every map name carries the bundle version (`MirrorSkirmish_v1.8.lua` = "Mirror Map: Skirmish 1.8"). Different versions can sit side by side; in the lobby, pick a map with the same version number for everyone.
+Every file and every map name carries the bundle version (`MirrorSkirmish_v2.0.lua` = "Mirror Map: Skirmish 2.0"). Different versions can sit side by side; in the lobby, pick a map with the same version number for everyone.
 
 ## The maps
 
@@ -35,33 +35,31 @@ Every file and every map name carries the bundle version (`MirrorSkirmish_v1.8.l
 |---|---|
 | KEK Archipelago | Archipelago where every capital gets the same food, luxuries and strategic resources. |
 | KEK Large Islands | The game's Large Islands made fair: everyone starts alone on an own island of the same size, away from the poles. |
-| KEK BitMoreFairPangea 1.8 | The game's Pangaea with the bad outcomes lifted, the rest left as the game makes it. See below. |
+| KEK BitMoreFairPangea 2.0 | The game's Pangaea made fairer: players spaced out, no hopeless or runaway starts, no 1-tile land bridges, city states spread out. **Recommended: Land -10%.** See below. |
 
 Every map has its options on the game setup screen (map size, land, hills, resources, ...).
 
-**City states (all maps):** a city state has at most 1 luxury within 3 tiles (Mercantile ones 2), and a "City states" option: Poor (at most 1 food resource nearby) / Normal / Rich (at least 4 food resources).
+**City states (all maps):** a city state has at most 1 luxury within 3 tiles (Mercantile ones 2), and a "City states" option: Poor (at most 1 food resource nearby) / Game's normal / Not terrible (at least 3 food resources within 2 tiles) / Good (3 extra food resources; 2 if on the coast or fresh water, 1 if both; never less than Not terrible).
 
-## KEK BitMoreFairPangea 1.8
+## KEK BitMoreFairPangea 2.0
 
-The game's own Pangaea; the worst outcomes lifted and the best starts capped, so starts still vary but none run away.
+The game's own Pangaea, made fairer: starts still differ, but none are hopeless and none run away.
 
-* **Defaults:** 3 Billion Years, Temperate, Normal rainfall, Low sea level, Strategic Balance, Land -5%, Continent shape "Broader / no inland lakes", Mountain clumps "Thinner clumps".
-* **Land option:** Normal / +5% / +7.5% / +10% / -5% (default) / -10%.
-* **Continent shape option:** Normal / Unfiltered / Broader / Broader, no inland lakes / Large inland seas / Compact Pangaea, no lakes.
-* **Rivers:** at most about 25% of land touches a river (the game's Pangaea ~20%); option "5% fewer" removes more.
-* **Mountain clumps option:** Game's own / Thinner clumps (default: thick blocks trimmed from the outside in, the same number of mountains placed again as longer chains and small clumps elsewhere) / No clumps (only chains 1-2 tiles thick and single peaks, mountain groups at least 4 tiles apart, fewer mountains). With trimming on: no 1-tile passes between mountains and no land pockets walled in by mountains.
-* **Forest and jungle option:** Game's own / 5% fewer / 10% fewer (the thickest woods first).
-* **No big bare areas:** a flat area of bare tundra / desert / snow / plains (no feature, resource or fresh water) keeps at most 7 tiles; snow patches at most 4 tiles. No plains within 3 tiles of snow, no forest right next to it.
-* **Tundra:** about half of it hills. Toward the pole: more hills, Sheep, Deer, a little Iron, few forests. Toward the plains: more forest, Deer and rivers.
-* **Desert:** about a quarter less; big hill strips in the desert get flat gaps; flat desert on a river is floodplains; the odd oasis.
-* **Coast:** some flat coast becomes hills, more where the land behind is hilly, never in a long strip.
-* **Capitals:** at least 12 tiles apart where possible; at least one coastal capital every game; a coastal capital stands on a hill; at most 8 mountains within 4 tiles (the nearest ones go). Grassland / tundra starts get 2 hills nearby (tundra 3), jungle 1, plains none. Capital food is the game's own.
-* **Best starts capped (only removes, never adds):** within 3 tiles at most 4 food bonus (5 for tundra starts); a capital without fresh water within 2 tiles gets one food bonus; at most 3 Wheat / Bananas / Deer within 4 tiles (tundra Deer not counted); at most 2 of the region's luxury + 1 other luxury within 3 tiles (extras are moved 4-6 tiles out, not deleted).
-* **Luxuries:** small maps get one more regional luxury per player (6 instead of the game's 5).
-* **City states:** on the coast or at least 5 tiles inland (never 2-4 tiles in, where they block the coast anyway), leaning to coast and tundra (about 2 in 3 on the coast; the game: 9 in 10). A city state has fresh water or at least 3 resources nearby.
+**Recommended setting: Land -10%** (the default).
+
+* **Defaults:** 3 Billion Years, Temperate, Normal rainfall, Low sea level, Strategic Balance, Land -10%, Continent shape "Pangaea", Rivers "Normal", Mountain clumps "Game's own, fewer", Tundra "Improved", City states "Not terrible".
+* **Land option:** +10% / +5% / Normal / -5% / -10% (recommended) / -15% / -20% / -25%. Every minus setting builds the continent at Normal size, places the players, then cuts the extra land away as bays from the coast, only where land is 6+ tiles from every capital. So less land never brings players closer together.
+* **Continent shape option:** Pangaea (small lakes and small inland seas can stay) / Compact Pangaea (round and solid, no lakes) / Pangaea with inland seas (big enclosed seas are kept).
+* **No 1-tile land bridges:** narrow passages between two parts of the continent are widened. No mountains on the sea coast (natural wonders aside). A player walled into a corner by mountains gets a way through.
+* **Spacing:** capitals at least 12 tiles apart; capitals shift a few tiles so every player has about the same land around them.
+* **Start biases:** work as well as on the game's Pangaea or better. Which civ picks first when two want the same terrain is decided by the map seed, not the lobby slot. A coastal civ starts on the open ocean, not on a lake or inland sea. A jungle civ (Brazil, Aztecs) never starts in the tundra and has at least 3 jungle tiles nearby. A civ's regional luxury matches its start terrain, as on the game's Pangaea.
+* **Fresh water:** a dry inland capital moves onto fresh water or the coast nearby. Rivers option: Normal / Fill dry areas (more rivers where a big area has none).
+* **Capitals:** every capital has a tile with 2+ food next to it, so it can always grow. A flat grassland capital or one without fresh water stands on a hill. No oasis or marsh on a start tile.
+* **Best starts capped, weak ones lifted:** within 3 tiles at most 4 food bonus and at most 2 region luxuries + 1 other; every capital has 2 regional + 1 other luxury within 3 tiles and a food bonus (not Sheep) within 2. Regional luxuries never sit within 7 tiles of another player's capital.
+* **Resources:** bonus resources per land tile about as on the game's Pangaea; no land far from any resource. Stone only on flat grassland or desert.
+* **City states:** at least 9 tiles from every capital and spread out evenly between players, so nobody is ringed in by them. They lean to the coast and the outer rim of the continent, but stay off the coast players settle near their capitals. On the coast or 3+ tiles inland, never one tile back from the shore. At most 2 on islands. Each keeps one luxury of its own (Mercantile 2).
+* **Mountain clumps option:** Game's own / Thinner clumps / No clumps / Game's own, fewer (default: the game's mountains with a bit under half taken away; no range bigger than 9 tiles, medium ranges, small groups and single peaks all still appear). No 1-tile passes between mountains and no land pockets walled in by mountains.
+* **Forest and jungle option:** Game's own / 5% fewer / 10% fewer. Jungle and forest on grassland / plains are a bit more scattered (as on the game's Pangaea). Jungle always stands on plains.
+* **Tundra option:** Improved (more hills, forest, rivers, Deer and Sheep on the game's tundra; no snow within 3 tiles of a capital) / Game's own.
+* **No big bare areas:** bare tundra / desert / plains stretches are broken up; flat desert never more than 3 tiles together; no plains within 3 tiles of snow.
 * **Strategic Balance:** Horses, Iron, Coal and Aluminium within 3 tiles of every capital.
-* **Start biases:** work at least as well as on the game's Pangaea (tested with Morocco, Aztecs, Brazil, Egypt). As in the game, when two civs want the same terrain the earlier lobby slot picks first.
-
-1.4 on 40 maps: food bonus within 3 tiles of a capital 2.89 (the game's 2.84), hills within 2 tiles 3.70 (the game's 3.76).
-
-Measured for 1.3 on 100 maps of each (standard size, 8 players, these defaults): the same spacing between capitals as the game's Pangaea (14.3 vs 14.0 tiles), the same hills (34.5% vs 34.8%) and mountains (7.0% vs 6.6%), no capital with more than 8 mountains around it (the game's: up to 22), 30% of flat tundra empty (the game's: 42%), start biases (England coast, Aztec jungle) work as in the game.
