@@ -1,21 +1,21 @@
-# KEK map bundle 2.0
+# KEK map bundle 2.1
 
 Fair map scripts for Civilization V: Brave New World multiplayer (made for KEK Mod, also work without it).
 
 ## Download
 
-Get **KEK-Maps-2.0.zip** from the [Releases](../../releases) page (older versions are there too), or *Code → Download ZIP*.
+Get **KEK-Maps-2.1.zip** from the [Releases](../../releases) page (older versions are there too), or *Code → Download ZIP*.
 
 ## Install
 
 1. Unzip. You get a folder **KEK Maps**.
 2. Put it in `Steam\steamapps\common\Sid Meier's Civilization V\Assets\Maps\`
-   so you have `Assets\Maps\KEK Maps\MirrorSkirmish_v2.0.lua` and so on.
+   so you have `Assets\Maps\KEK Maps\MirrorSkirmish_v2.1.lua` and so on.
 3. Start Civ V. The maps are in the map list.
 
 **Every player in the game needs the same files.**
 
-Every file and every map name carries the bundle version (`MirrorSkirmish_v2.0.lua` = "Mirror Map: Skirmish 2.0"). Different versions can sit side by side; in the lobby, pick a map with the same version number for everyone.
+Every file and every map name carries the bundle version (`MirrorSkirmish_v2.1.lua` = "Mirror Map: Skirmish 2.1"). Different versions can sit side by side; in the lobby, pick a map with the same version number for everyone.
 
 ## The maps
 
@@ -35,19 +35,19 @@ Every file and every map name carries the bundle version (`MirrorSkirmish_v2.0.l
 |---|---|
 | KEK Archipelago | Archipelago where every capital gets the same food, luxuries and strategic resources. |
 | KEK Large Islands | The game's Large Islands made fair: everyone starts alone on an own island of the same size, away from the poles. |
-| KEK BitMoreFairPangea 2.0 | The game's Pangaea made fairer: players spaced out, no hopeless or runaway starts, no 1-tile land bridges, city states spread out. **Recommended: Land -10%.** See below. |
+| KEK BitMoreFairPangea 2.1 | The game's Pangaea made fairer: players spaced out, no hopeless or runaway starts, no 1-tile land bridges, city states spread out. **Recommended: 4 Billion Years, Land -10%.** See below. |
 
 Every map has its options on the game setup screen (map size, land, hills, resources, ...).
 
 **City states (all maps):** a city state has at most 1 luxury within 3 tiles (Mercantile ones 2), and a "City states" option: Poor (at most 1 food resource nearby) / Game's normal / Not terrible (at least 3 food resources within 2 tiles) / Good (3 extra food resources; 2 if on the coast or fresh water, 1 if both; never less than Not terrible).
 
-## KEK BitMoreFairPangea 2.0
+## KEK BitMoreFairPangea 2.1
 
 The game's own Pangaea, made fairer: starts still differ, but none are hopeless and none run away.
 
-**Recommended setting: Land -10%** (the default).
+**Recommended settings: 4 Billion Years and Land -10%** (both are the defaults).
 
-* **Defaults:** 3 Billion Years, Temperate, Normal rainfall, Low sea level, Strategic Balance, Land -10%, Continent shape "Pangaea", Rivers "Normal", Mountain clumps "Game's own, fewer", Tundra "Improved", City states "Not terrible".
+* **Defaults:** 4 Billion Years, Temperate, Normal rainfall, Low sea level, Strategic Balance, Land -10%, Continent shape "Pangaea", Rivers "Normal", Mountain clumps "Game's own, fewer", Tundra "Improved", City states "Not terrible".
 * **Land option:** +10% / +5% / Normal / -5% / -10% (recommended) / -15% / -20% / -25%. Every minus setting builds the continent at Normal size, places the players, then cuts the extra land away as bays from the coast, only where land is 6+ tiles from every capital. So less land never brings players closer together.
 * **Continent shape option:** Pangaea (small lakes and small inland seas can stay) / Compact Pangaea (round and solid, no lakes) / Pangaea with inland seas (big enclosed seas are kept).
 * **No 1-tile land bridges:** narrow passages between two parts of the continent are widened. No mountains on the sea coast (natural wonders aside). A player walled into a corner by mountains gets a way through.

@@ -298,7 +298,7 @@ function GetMapScriptInfo()
 	local world_age, temperature, rainfall, sea_level, resources = GetCoreMapOptions()
 	-- Same lists as Pangaea. Defaults (user, 11-16): 3 Billion Years, midway between Temperate and Cool,
 	-- Normal rainfall, Low sea level, Strategic Balance, Normal land.
-	world_age.DefaultValue = 1;
+	world_age.DefaultValue = 2;	-- 2.1 (user): 4 Billion Years is the recommended default (was 3)
 	temperature.Values = {temperature.Values[1], "Normal (between Temperate and Cool)",
 		temperature.Values[2], temperature.Values[3], temperature.Values[4]};
 	temperature.DefaultValue = 3;	-- 1.6: Temperate
@@ -373,8 +373,8 @@ function GetMapScriptInfo()
 	local csq = CSQ_OptionDef();
 	csq.DefaultValue = 3;	-- 1.9 t14 (user): "Not terrible" by default on this map
 	return {
-		Name = "KEK BitMoreFairPangea 2.0",
-		Description = "RECOMMENDED: Land -10%. The game's Pangaea, fairer: players 12+ tiles apart (less land comes off as bays, not by moving players closer), slot order gives no start-bias advantage, no 1-tile land bridges, no big areas without rivers, fewer weak starts and the best starts capped, city states spread out with one luxury each and food (option), Tundra option, the game's mountains but fewer (option), Strategic Balance adds Coal and Aluminium near every capital.",
+		Name = "KEK BitMoreFairPangea 2.1",
+		Description = "RECOMMENDED: 4 Billion Years, Land -10%. The game's Pangaea, fairer: players 12+ tiles apart (less land comes off as bays, not by moving players closer), slot order gives no start-bias advantage, no 1-tile land bridges, no big areas without rivers, fewer weak starts and the best starts capped, city states spread out with one luxury each and food (option), Tundra option, the game's mountains but fewer (option), Strategic Balance adds Coal and Aluminium near every capital.",
 		IsAdvancedMap = false,
 		IconIndex = 0,
 		SortIndex = 2,
