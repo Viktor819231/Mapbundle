@@ -373,7 +373,7 @@ function GetMapScriptInfo()
 	local csq = CSQ_OptionDef();
 	csq.DefaultValue = 3;	-- 1.9 t14 (user): "Not terrible" by default on this map
 	return {
-		Name = "KEK BitMoreFairPangea 2.1",
+		Name = "KEK BitMoreFairPangea 2.2",
 		Description = "RECOMMENDED: 4 Billion Years, Land -10%. The game's Pangaea, fairer: players 12+ tiles apart (less land comes off as bays, not by moving players closer), slot order gives no start-bias advantage, no 1-tile land bridges, no big areas without rivers, fewer weak starts and the best starts capped, city states spread out with one luxury each and food (option), Tundra option, the game's mountains but fewer (option), Strategic Balance adds Coal and Aluminium near every capital.",
 		IsAdvancedMap = false,
 		IconIndex = 0,
@@ -4823,16 +4823,125 @@ function FairSpreadStarts(asp)
 	fair_startsMoved = moved;
 	print("BitMoreFairPangea: starts moved for spacing", moved, "closest capitals now", d);
 end
+FAIR_COLD_MAX = 4;	-- 2.2 (user: "horrible pure tundra start"): a capital with more tundra / snow land than this within 2 is cold
+FAIR_WARM_RANGE = 6;	-- 2.2: how far a cold start may move to warmer land
+FAIR_WARM_KEEP = 0.7;	-- 2.2: a warmed start keeps at least this share of the game's score
+function FairColdTiles(x, y)
+	local n = 0;
+	for _, p in ipairs(FairPlotsInRings(x, y, 0, 2)) do
+		local t = p:GetTerrainType();
+		if not p:IsWater() and (t == TerrainTypes.TERRAIN_TUNDRA or t == TerrainTypes.TERRAIN_SNOW) then n = n + 1 end
+	end
+	return n;
+end
+function FairWarmStarts(asp, biases)
+	-- 2.2 (user: "please fix so these snow/tundra starts dont happen"): a start with more than
+	-- FAIR_COLD_MAX tundra / snow tiles within 2 moves up to FAIR_WARM_RANGE tiles to warmer land
+	-- (spacing, land, fresh water kept when it had it, FAIR_WARM_KEEP of the game's score). Tundra-bias
+	-- civs too (user: "cold starts should not be a thing for russia either"): some tundra near the
+	-- capital (up to FAIR_COLD_MAX) stays, so their bias still has tundra to find. No site: the
+	-- tundra / snow next to it turns into grassland / plains until it is no longer cold.
+	local W = Map.GetGridSize();
+	local tundraCivs = 0;
+	for _, b in ipairs(biases or {}) do
+		for _, k in ipairs(b.prefer or {}) do if k == 1 then tundraCivs = tundraCivs + 1; break end end
+	end
+	local cold = {};
+	for region, sp in pairs(asp.startingPlots) do
+		if sp[1] ~= nil then
+			local n = FairColdTiles(sp[1], sp[2]);
+			if n > FAIR_COLD_MAX then cold[#cold + 1] = {region = region, n = n} end
+		end
+	end
+	table.sort(cold, function(a, b) if a.n ~= b.n then return a.n > b.n end return a.region < b.region end);
+	local moved, warmed = 0, 0;
+	for idx, c in ipairs(cold) do
+		do
+			local region = c.region;
+			local old = asp.startingPlots[region];
+			local op = Map.GetPlot(old[1], old[2]);
+			local kind = asp.regionTypes[region];
+			local oldScore = FairGameEvaluateCandidate(asp, old[2] * W + old[1] + 1, kind);
+			local wasFresh, wasCoast = op:IsFreshWater(), op:IsCoastalLand();
+			local best, bestValue, bestScore = nil, -1e9, 0;
+			for _, q in ipairs(FairPlotsInRings(old[1], old[2], 1, FAIR_WARM_RANGE)) do
+				if not q:IsWater() and not q:IsMountain() and q:GetTerrainType() ~= TerrainTypes.TERRAIN_SNOW
+					and q:GetFeatureType() ~= FeatureTypes.FEATURE_ICE
+					and not q:IsStartingPlot() and (q:IsFreshWater() or not wasFresh) then
+					local n = FairColdTiles(q:GetX(), q:GetY());
+					local ok = n <= FAIR_COLD_MAX;
+					if ok then
+						for r2, o in pairs(asp.startingPlots) do
+							if r2 ~= region and o[1] ~= nil then
+								local dn, dold = Map.PlotDistance(q:GetX(), q:GetY(), o[1], o[2]), Map.PlotDistance(old[1], old[2], o[1], o[2]);
+								if dn < FAIR_MIN_CAPITAL_DIST and dn < dold then ok = false; break end
+								if q:IsCoastalLand() and fair_coastalSpacing ~= false and dn < FAIR_MIN_COASTAL_DIST and dn < dold and Map.GetPlot(o[1], o[2]):IsCoastalLand() then ok = false; break end
+							end
+						end
+					end
+					if ok then
+						local land = 0;
+						for _, o in ipairs(FairPlotsInRings(q:GetX(), q:GetY(), 1, 3)) do if not o:IsWater() then land = land + 1 end end
+						ok = land >= FAIR_START_MIN_LAND;
+					end
+					if ok then
+						local score = FairGameEvaluateCandidate(asp, q:GetY() * W + q:GetX() + 1, kind);
+						if score >= oldScore * FAIR_WARM_KEEP then
+							local value = score - 15 * math.max(0, n - 2) + (q:IsCoastalLand() == wasCoast and 20 or 0) - 6 * Map.PlotDistance(old[1], old[2], q:GetX(), q:GetY());
+							if value > bestValue then best, bestValue, bestScore = q, value, score end
+						end
+					end
+				end
+			end
+			local x, y = old[1], old[2];
+			if best ~= nil then
+				x, y = best:GetX(), best:GetY();
+				asp.startingPlots[region] = {x, y, bestScore};
+				asp:PlaceImpactAndRipples(x, y);
+				moved = moved + 1;
+			end
+			-- what is still cold around it warms up: nearest tiles first, snow before tundra
+			local tiles = {};
+			for _, q in ipairs(FairPlotsInRings(x, y, 0, 2)) do
+				local t = q:GetTerrainType();
+				if not q:IsWater() and (t == TerrainTypes.TERRAIN_TUNDRA or t == TerrainTypes.TERRAIN_SNOW) then tiles[#tiles + 1] = q end
+			end
+			table.sort(tiles, function(a, b)
+				local da, db = Map.PlotDistance(x, y, a:GetX(), a:GetY()), Map.PlotDistance(x, y, b:GetX(), b:GetY());
+				if da ~= db then return da < db end
+				return (a:GetY() * W + a:GetX()) < (b:GetY() * W + b:GetX());
+			end);
+			local left = #tiles;
+			for k, q in ipairs(tiles) do
+				if left <= FAIR_COLD_MAX then break end
+				q:SetTerrainType((k % 3 == 0) and TerrainTypes.TERRAIN_PLAINS or TerrainTypes.TERRAIN_GRASS, false, true);
+				if q:GetFeatureType() == FeatureTypes.FEATURE_ICE then q:SetFeatureType(FeatureTypes.NO_FEATURE, -1) end
+				left = left - 1; warmed = warmed + 1;
+			end
+			if asp.regionTypes[region] == 1 then
+				local t = FairBiasTiles(x, y);
+				local k = 7;
+				for _, kk in ipairs({6, 3, 5}) do if t[kk] > t[k] then k = kk end end
+				asp.regionTypes[region] = k;
+			end
+			if fair_regionBiasKind and fair_regionBiasKind[region] == 1 then fair_regionBiasKind[region] = nil end
+		end
+	end
+	fair_warmStarts = {cold = #cold, kept = 0, moved = moved, warmed = warmed};	-- GLOBAL, for logs and tests
+	print("BitMoreFairPangea: cold starts", #cold, "moved", moved, "tiles warmed", warmed);
+end
 local function FairChooseMajorStarts(asp, biases)
 	local coastal = 0;
 	for _, b in ipairs(biases) do if b.coast then coastal = coastal + 1 end end
 	fair_coastalSpacing = (coastal <= FAIR_COASTAL_SPACING_MAX_CIVS);
 	fair_spacing = true;
+	fair_lobbyBiases = biases;
 	FairChooseMajorStartsInner(asp, biases);
 	FairSpreadStarts(asp);	-- 1.9 t24: no two capitals closer than FAIR_MIN_CAPITAL_DIST
 	FairStartsOnFreshWater(asp);	-- 1.9 t24: one tile from fresh water -> on it
 	FairDryStartsToWater(asp);	-- 1.9.1 t8 (user): fewer inland starts with no fresh water near
 	FairBalanceStarts(asp);	-- 1.9.1 t12 (user: "capitals not spread out properly: contested areas and vast empty ones")
+	FairWarmStarts(asp, fair_lobbyBiases);	-- 2.2 (user: "horrible pure tundra start")
 	fair_spacing = false;
 end
 FAIR_PULL_KEEP = 0.85;
@@ -5275,6 +5384,7 @@ function StartPlotSystem()
 	FairCityStateLuxNear(start_plot_database);	-- 1.9.1 t5 (user): a city state's luxuries at most 2 tiles away
 	FairRegionalNearOwner(start_plot_database);	-- 1.9.1 t14 (user: "Brazil regional far away from cap")
 	FairSpreadSeaLuxuries(start_plot_database);	-- 1.9.1 t14 (user: "coastal regionals get clumped up a lot")
+	FairInlandSeaLux(start_plot_database);	-- 2.2 (user: "coastal luxes with inland spawn")
 	FairCapitalLuxFloor(start_plot_database);	-- 1.9.1 t11 (user: "capitals weak, only 1 lux near")
 	FairCityStateOneLux(start_plot_database);	-- 1.9.1 t15 (user: "why does this cs have 3 luxes"): only its own luxury near a city state
 	FairTrimBonusDensity(start_plot_database);	-- 1.9 t24: bonus resources per land tile like the game
@@ -5517,6 +5627,45 @@ local function FairNear(list, q, d)
 	return false;
 end
 local function FairIsLux(r) return r ~= -1 and GameInfo.Resources[r] ~= nil and GameInfo.Resources[r].ResourceUsage == 2 end
+function FairInlandSeaLux(asp)
+	-- 2.2 (user: "coastal luxes with inland spawn"): a sea luxury within 3 of an inland capital
+	-- (that capital can never work it) moves along the sea up to 6 tiles, out of every inland
+	-- capital's 3 rings; no tile: it is removed. FairCapitalLuxFloor then gives land luxuries.
+	FairLoadResourceRules();
+	local W, H = Map.GetGridSize();
+	local inland = {};
+	for _, sp in pairs(asp.startingPlots) do
+		if sp[1] ~= nil and not Map.GetPlot(sp[1], sp[2]):IsCoastalLand() then inland[#inland + 1] = sp end
+	end
+	local function NearInland(q)
+		for _, sp in ipairs(inland) do if Map.PlotDistance(q:GetX(), q:GetY(), sp[1], sp[2]) <= 3 then return true end end
+		return false;
+	end
+	local cs = FairCSPlots(asp);
+	local moved, removed = 0, 0;
+	for i = 0, W * H - 1 do
+		local p = Map.GetPlotByIndex(i);
+		local res = p:GetResourceType(-1);
+		if p:IsWater() and FairIsLux(res) and NearInland(p) then
+			local best, bestD = nil, 999;
+			for _, q in ipairs(FairPlotsInRings(p:GetX(), p:GetY(), 1, 6)) do
+				if FairFreeTile(q) and FairSeaLuxFits(q, res) and not NearInland(q) and not FairNear(cs, q, 3) then
+					local ok = true;
+					for _, o in ipairs(FairPlotsInRings(q:GetX(), q:GetY(), 1, FAIR_LUX_SPREAD - 1)) do
+						if o:GetResourceType(-1) == res and (o:GetY() * W + o:GetX()) ~= i then ok = false; break end
+					end
+					local d = Map.PlotDistance(p:GetX(), p:GetY(), q:GetX(), q:GetY());
+					if ok and d < bestD then best, bestD = q, d end
+				end
+			end
+			local num = math.max(1, p:GetNumResource());
+			p:SetResourceType(-1);
+			if best ~= nil then best:SetResourceType(res, num); moved = moved + 1 else removed = removed + 1 end
+		end
+	end
+	fair_inlandSeaLux = {moved = moved, removed = removed};	-- GLOBAL, for logs and tests
+	print("BitMoreFairPangea: sea luxuries away from inland capitals: moved", moved, "removed", removed);
+end
 function FairCapitalLuxFloor(asp)
 	-- Every capital gets what the cap allows: FAIR_CAP_REGIONAL_LUX of its region's luxury
 	-- and FAIR_CAP_OTHER_LUX other luxury within 3 tiles, so at least 2 within 2 tiles.

@@ -1,21 +1,21 @@
-# KEK map bundle 2.1
+# KEK map bundle 2.2
 
 Fair map scripts for Civilization V: Brave New World multiplayer (made for KEK Mod, also work without it).
 
 ## Download
 
-Get **KEK-Maps-2.1.zip** from the [Releases](../../releases) page (older versions are there too), or *Code → Download ZIP*.
+Get **KEK-Maps-2.2.zip** from the [Releases](../../releases) page (older versions are there too), or *Code → Download ZIP*.
 
 ## Install
 
 1. Unzip. You get a folder **KEK Maps**.
 2. Put it in `Steam\steamapps\common\Sid Meier's Civilization V\Assets\Maps\`
-   so you have `Assets\Maps\KEK Maps\MirrorSkirmish_v2.1.lua` and so on.
+   so you have `Assets\Maps\KEK Maps\MirrorSkirmish_v2.2.lua` and so on.
 3. Start Civ V. The maps are in the map list.
 
 **Every player in the game needs the same files.**
 
-Every file and every map name carries the bundle version (`MirrorSkirmish_v2.1.lua` = "Mirror Map: Skirmish 2.1"). Different versions can sit side by side; in the lobby, pick a map with the same version number for everyone.
+Every file and every map name carries the bundle version (`MirrorSkirmish_v2.2.lua` = "Mirror Map: Skirmish 2.2"). Different versions can sit side by side; in the lobby, pick a map with the same version number for everyone.
 
 ## The maps
 
@@ -35,13 +35,13 @@ Every file and every map name carries the bundle version (`MirrorSkirmish_v2.1.l
 |---|---|
 | KEK Archipelago | Archipelago where every capital gets the same food, luxuries and strategic resources. |
 | KEK Large Islands | The game's Large Islands made fair: everyone starts alone on an own island of the same size, away from the poles. |
-| KEK BitMoreFairPangea 2.1 | The game's Pangaea made fairer: players spaced out, no hopeless or runaway starts, no 1-tile land bridges, city states spread out. **Recommended: 4 Billion Years, Land -10%.** See below. |
+| KEK BitMoreFairPangea 2.2 | The game's Pangaea made fairer: players spaced out, no hopeless or runaway starts, no 1-tile land bridges, city states spread out. **Recommended: 4 Billion Years, Land -10%.** See below. |
 
 Every map has its options on the game setup screen (map size, land, hills, resources, ...).
 
 **City states (all maps):** a city state has at most 1 luxury within 3 tiles (Mercantile ones 2), and a "City states" option: Poor (at most 1 food resource nearby) / Game's normal / Not terrible (at least 3 food resources within 2 tiles) / Good (3 extra food resources; 2 if on the coast or fresh water, 1 if both; never less than Not terrible).
 
-## KEK BitMoreFairPangea 2.1
+## KEK BitMoreFairPangea 2.2
 
 The game's own Pangaea, made fairer: starts still differ, but none are hopeless and none run away.
 
@@ -53,6 +53,8 @@ The game's own Pangaea, made fairer: starts still differ, but none are hopeless 
 * **No 1-tile land bridges:** narrow passages between two parts of the continent are widened. No mountains on the sea coast (natural wonders aside). A player walled into a corner by mountains gets a way through.
 * **Spacing:** capitals at least 12 tiles apart; capitals shift a few tiles so every player has about the same land around them.
 * **Start biases:** work as well as on the game's Pangaea or better. Which civ picks first when two want the same terrain is decided by the map seed, not the lobby slot. A coastal civ starts on the open ocean, not on a lake or inland sea. A jungle civ (Brazil, Aztecs) never starts in the tundra and has at least 3 jungle tiles nearby. A civ's regional luxury matches its start terrain, as on the game's Pangaea.
+* **No cold starts:** no capital starts in a snow or tundra field, not even for tundra civs (Russia): a capital has at most 4 tundra / snow tiles within 2, so a tundra civ still finds some tundra near its capital. A cold start moves to warmer land nearby; if there is none, the snow and tundra next to it turn green.
+* **No sea luxuries for inland capitals:** whales, pearls, crabs and other sea luxuries are never within 3 tiles of a capital that is not on the coast (it could never work them); that capital gets land luxuries instead.
 * **Fresh water:** a dry inland capital moves onto fresh water or the coast nearby. Rivers option: Normal / Fill dry areas (more rivers where a big area has none).
 * **Capitals:** every capital has a tile with 2+ food next to it, so it can always grow. A flat grassland capital or one without fresh water stands on a hill. No oasis or marsh on a start tile.
 * **Best starts capped, weak ones lifted:** within 3 tiles at most 4 food bonus and at most 2 region luxuries + 1 other; every capital has 2 regional + 1 other luxury within 3 tiles and a food bonus (not Sheep) within 2. Regional luxuries never sit within 7 tiles of another player's capital.
