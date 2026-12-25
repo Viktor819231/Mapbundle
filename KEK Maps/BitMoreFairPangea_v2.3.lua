@@ -373,7 +373,7 @@ function GetMapScriptInfo()
 	local csq = CSQ_OptionDef();
 	csq.DefaultValue = 3;	-- 1.9 t14 (user): "Not terrible" by default on this map
 	return {
-		Name = "KEK BitMoreFairPangea 2.2",
+		Name = "KEK BitMoreFairPangea 2.3",
 		Description = "RECOMMENDED: 4 Billion Years, Land -10%. The game's Pangaea, fairer: players 12+ tiles apart (less land comes off as bays, not by moving players closer), slot order gives no start-bias advantage, no 1-tile land bridges, no big areas without rivers, fewer weak starts and the best starts capped, city states spread out with one luxury each and food (option), Tundra option, the game's mountains but fewer (option), Strategic Balance adds Coal and Aluminium near every capital.",
 		IsAdvancedMap = false,
 		IconIndex = 0,

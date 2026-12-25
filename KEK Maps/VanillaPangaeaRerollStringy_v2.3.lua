@@ -1,8 +1,8 @@
 ------------------------------------------------------------------------------
---	FILE:	 VanillaPangaeaRerollSnakey.lua  ("Vanilla Pangaea v1.0 Reroll snakey maps")
+--	FILE:	 VanillaPangaeaRerollStringy_v2.3.lua  ("Vanilla Pangaea v1.0 Reroll stringy maps 2.3")
 --	AUTHOR:  Bob Thomas; Vanilla Pangaea v1.0 by Fish; reroll added 2026-12-14
 --	PURPOSE: Vanilla Pangaea v1.0, unchanged, except that a landmass with a huge
---	         inland sea or a snakey shape is thrown away and rolled again (nothing
+--	         inland sea or a stringy shape is thrown away and rolled again (nothing
 --	         is filled in or reshaped). See REROLL CHECK below. Every roll uses
 --	         Map.Rand, so all players in multiplayer get the same map.
 --	         Needs no other files (uses the game's own map Lua + one function of Fish's).
@@ -208,8 +208,8 @@ end
 function GetMapScriptInfo()
 	local world_age, temperature, rainfall, sea_level, resources = GetCoreMapOptions()
 	return {
-		Name = "Vanilla Pangaea v1.0 Reroll snakey maps",
-		Description = "Vanilla Pangaea v1.0 (coal and aluminum guaranteed). A landmass with a huge inland sea or a snakey shape is thrown away and rolled again (normal lakes stay, water iced in at the poles does not count).",
+		Name = "Vanilla Pangaea v1.0 Reroll stringy maps 2.3",
+		Description = "Vanilla Pangaea v1.0 (coal and aluminum guaranteed). A landmass with a huge inland sea or a stringy shape is thrown away and rolled again (normal lakes stay, water iced in at the poles does not count).",
 		IsAdvancedMap = false,
 		SupportsMultiplayer = true,
 		IconIndex = 0,
@@ -232,7 +232,7 @@ PANGAEA_REROLL_MAX_TRIES = 60;      -- after this many rolls the last one is kep
 -- Limits set on 132 real league games (Vanilla Pangaea, 2026-12): about 1 map in 5 is rolled again.
 PANGAEA_REROLL_LAKE_SHARE = 0.035;  -- inland sea (closed water) bigger than 3.5% of the land (at least 28 tiles) = reroll
 PANGAEA_REROLL_LAKE_MIN = 28;
-PANGAEA_REROLL_ARM_SHARE = 0.12;    -- thin arm bigger than 12% of the land (at least 60 tiles) = snakey
+PANGAEA_REROLL_ARM_SHARE = 0.12;    -- thin arm bigger than 12% of the land (at least 60 tiles) = stringy
 PANGAEA_REROLL_ARM_MIN = 60;
 PANGAEA_REROLL_THICK_SHARE = 0.28;  -- under this share of land 3+ tiles from water = thin all over
 PANGAEA_REROLL_POLAR_SHARE = 0.12;  -- water reaching the top/bottom 12% of rows (min 3) = iced in, never an inland sea
@@ -319,7 +319,7 @@ function PangaeaRerollCheck(biggest_area)
 	end
 	local lakeLimit = math.max(PANGAEA_REROLL_LAKE_MIN, math.floor(nLand * PANGAEA_REROLL_LAKE_SHARE));
 
-	-- 2. Snakey shape, on the Pangaea itself.
+	-- 2. Stringy shape, on the Pangaea itself.
 	--    a) length: the longest shortest walk across the land (two sweeps), against the
 	--       square root of its size (only written to the log, it does not decide);
 	--    b) thickness: the share of its tiles 3 or more tiles away from any water.
@@ -718,7 +718,7 @@ function GeneratePlotTypes()
 	print("Generating Plot Types (Lua Pangaea) ...");
 	
 	-- Reroll: the finished land/water layer (after the game's shift toward a pole) is
-	-- checked, and a new one is made while it has a huge inland sea or a snakey shape.
+	-- checked, and a new one is made while it has a huge inland sea or a stringy shape.
 	local plotTypes;
 	for iTry = 1, PANGAEA_REROLL_MAX_TRIES do
 		local fractal_world = PangaeaFractalWorld.Create();
