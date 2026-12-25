@@ -5325,6 +5325,38 @@ local function FairRefineBiasAssignment(asp, biases)
 	end
 end
 
+------------------------------------------------------------------------------
+-- KEK Mod: keep every civ's regional luxury (the type this map gave its region, not another luxury that may lie
+-- near the capital) in the player's script data as "KEKLUX:RESOURCE_X". It is saved with the game, so the game stats
+-- read it instead of guessing it from the tiles. Nothing on the map changes; harmless without KEK Mod.
+------------------------------------------------------------------------------
+function KekRecordRegionalLuxuries(asp)
+	if asp == nil or asp.region_luxury_assignment == nil then return end
+	for player_ID = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
+		local player = Players[player_ID];
+		local plot = player and player:GetStartingPlot();
+		if plot then
+			-- by start plot: start biases and teams can swap civs between regions
+			local found = false;
+			for region, start in pairs(asp.startingPlots) do
+				if start[1] == plot:GetX() and start[2] == plot:GetY() then
+					-- mirror maps: region mirror_k + r is the east twin of west region r and has the same luxury
+					if asp.mirror_k ~= nil and region > asp.mirror_k then region = region - asp.mirror_k end
+					local res = asp.region_luxury_assignment[region];
+					local info = res and GameInfo.Resources[res];
+					if info then
+						player:SetScriptData("KEKLUX:" .. info.Type);
+						print("KEK regional luxury: player", player_ID, "region", region, info.Type);
+						found = true;
+					end
+					break
+				end
+			end
+			if not found then print("KEK regional luxury: player", player_ID, "NOT FOUND") end
+		end
+	end
+end
+------------------------------------------------------------------------------
 function StartPlotSystem()
 	-- Get Resources setting input by user.
 	local res = Map.GetCustomOption(5)
@@ -5398,6 +5430,8 @@ function StartPlotSystem()
 	FairJungleOnPlains();	-- 1.9.1 t19 (user): never grassland jungle
 	FairCapitalGrowTile(start_plot_database);	-- 1.9.1 t17 (user): every capital has a 2-food tile next to it
 	FairCleanStartTiles(start_plot_database);	-- 1.9.1 t13 (user: "never have oasis on settler tile"), last	-- 1.9.1 t6 (user): never more than 3 bare flat desert tiles connected	-- 1.9 t25: no marsh / flood plains / oasis on hills or starts	-- 1.9 t17 (user): no vast open river / hill / flat areas (after resources)	-- 1.9 t8 (user: "9 silver"): at most 6 per owning player on small maps
+
+	KekRecordRegionalLuxuries(start_plot_database);
 end
 ------------------------------------------------------------------------------
 -- 1.7 (user): city states spread more evenly. The game always takes a coastal

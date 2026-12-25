@@ -5745,6 +5745,38 @@ function MirrorFinalPass()
 	Map.RecalculateAreas();
 end
 ------------------------------------------------------------------------------
+------------------------------------------------------------------------------
+-- KEK Mod: keep every civ's regional luxury (the type this map gave its region, not another luxury that may lie
+-- near the capital) in the player's script data as "KEKLUX:RESOURCE_X". It is saved with the game, so the game stats
+-- read it instead of guessing it from the tiles. Nothing on the map changes; harmless without KEK Mod.
+------------------------------------------------------------------------------
+function KekRecordRegionalLuxuries(asp)
+	if asp == nil or asp.region_luxury_assignment == nil then return end
+	for player_ID = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
+		local player = Players[player_ID];
+		local plot = player and player:GetStartingPlot();
+		if plot then
+			-- by start plot: start biases and teams can swap civs between regions
+			local found = false;
+			for region, start in pairs(asp.startingPlots) do
+				if start[1] == plot:GetX() and start[2] == plot:GetY() then
+					-- mirror maps: region mirror_k + r is the east twin of west region r and has the same luxury
+					if asp.mirror_k ~= nil and region > asp.mirror_k then region = region - asp.mirror_k end
+					local res = asp.region_luxury_assignment[region];
+					local info = res and GameInfo.Resources[res];
+					if info then
+						player:SetScriptData("KEKLUX:" .. info.Type);
+						print("KEK regional luxury: player", player_ID, "region", region, info.Type);
+						found = true;
+					end
+					break
+				end
+			end
+			if not found then print("KEK regional luxury: player", player_ID, "NOT FOUND") end
+		end
+	end
+end
+------------------------------------------------------------------------------
 function GenerateMap()
 	print("Generating Map (Mirror Skirmish)");
 	MirrorInit();
@@ -5780,6 +5812,8 @@ function GenerateMap()
 	MirrorContinentArt();
 	-- city states: max 1 luxury + quality option (twins treated the same)
 	CSQ_Run(CSQ_Level(), function(i) local t = mirror_twin[i]; if t ~= nil and t >= 0 then return t end return nil end);
+
+	KekRecordRegionalLuxuries(mirror_startPlotDatabase);
 end
 ------------------------------------------------------------------------------
 ------------------------------------------------------------------------------
