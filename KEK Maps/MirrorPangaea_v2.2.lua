@@ -3281,6 +3281,26 @@ end
 ------------------------------------------------------------------------------
 -- MAIN
 ------------------------------------------------------------------------------
+------------------------------------------------------------------------------
+-- KEK Mod: keep every civ's regional luxury (the type this map gave its region, not another luxury that may lie
+-- near the capital) in the player's script data as "KEKLUX:RESOURCE_X". It is saved with the game, so the game stats
+-- read it instead of guessing it from the tiles. Nothing on the map changes; harmless without KEK Mod.
+------------------------------------------------------------------------------
+function KekRecordRegionalLuxuries()
+	-- west player c and east player c start on pair c
+	for _, players in ipairs({oWestPlayers, oEastPlayers}) do
+		for c, id in ipairs(players) do
+			local info = oRegionalLux[c] and GameInfo.Resources[oRegionalLux[c]];
+			if info then
+				Players[id]:SetScriptData("KEKLUX:" .. info.Type);
+				print("KEK regional luxury: player", id, "pair", c, info.Type);
+			else
+				print("KEK regional luxury: player", id, "NOT FOUND");
+			end
+		end
+	end
+end
+------------------------------------------------------------------------------
 function GenerateMap()
 	print("Mirror Map: Pangaea - generating");
 	OvalInitGeometry();
@@ -3358,4 +3378,6 @@ function GenerateMap()
 	print("Mirror Map: Pangaea - done", oW, oH);
 	-- city states: max 1 luxury + quality option (twins treated the same)
 	CSQ_Run(CSQ_Level(), function(i) local t = oTwin[i]; if t ~= nil and t >= 0 then return t end return nil end);
+
+	KekRecordRegionalLuxuries();
 end
