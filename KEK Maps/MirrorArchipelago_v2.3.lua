@@ -954,6 +954,7 @@ function MirrorCopyPlot(src, dst, bPlotType, bTerrain, bFeature, bResource, bImp
 			end
 		elseif dst:GetResourceType(-1) ~= res or dst:GetNumResource() ~= src:GetNumResource() then
 			dst:SetResourceType(res, src:GetNumResource());
+			dst:SetNumResource(src:GetNumResource());	-- SetResourceType ignores the amount when the type is unchanged
 		end
 	end
 	if bImprovement and dst:GetImprovementType() ~= src:GetImprovementType() then
@@ -5103,6 +5104,7 @@ function MirrorEnsureResourceNear(asp, x, y, resID, amount, minRing, maxRing, pr
 	if best ~= nil then
 		if best:GetNumResource() < amount then
 			best:SetResourceType(resID, amount);
+			best:SetNumResource(amount);	-- same: SetResourceType alone keeps the old amount
 		end
 		return true
 	end
