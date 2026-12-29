@@ -1,5 +1,5 @@
 ------------------------------------------------------------------------------
---	FILE:	 VanillaPangaeaRerollStringy_v2.3.lua  ("Vanilla Pangaea v1.0 Reroll stringy maps 2.3")
+--	FILE:	 VanillaPangaeaRerollStringy_v2.4.lua  ("Vanilla Pangaea v1.0 Reroll stringy maps 2.4")
 --	AUTHOR:  Bob Thomas; Vanilla Pangaea v1.0 by Fish; reroll added 2026-12-14
 --	PURPOSE: Vanilla Pangaea v1.0, unchanged, except that a landmass with a huge
 --	         inland sea or a stringy shape is thrown away and rolled again (nothing
@@ -208,7 +208,7 @@ end
 function GetMapScriptInfo()
 	local world_age, temperature, rainfall, sea_level, resources = GetCoreMapOptions()
 	return {
-		Name = "Vanilla Pangaea v1.0 Reroll stringy maps 2.3",
+		Name = "Vanilla Pangaea v1.0 Reroll stringy maps 2.4",
 		Description = "Vanilla Pangaea v1.0 (coal and aluminum guaranteed). A landmass with a huge inland sea or a stringy shape is thrown away and rolled again (normal lakes stay, water iced in at the poles does not count).",
 		IsAdvancedMap = false,
 		SupportsMultiplayer = true,

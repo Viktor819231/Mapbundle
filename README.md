@@ -1,21 +1,21 @@
-# KEK map bundle 2.3
+# KEK map bundle 2.4
 
 Fair map scripts for Civilization V: Brave New World multiplayer (made for KEK Mod, also work without it).
 
 ## Download
 
-Get **KEK-Maps-2.3.zip** from the [Releases](../../releases) page (older versions are there too), or *Code → Download ZIP*.
+Get **KEK-Maps-2.4.zip** from the [Releases](../../releases) page (older versions are there too), or *Code → Download ZIP*.
 
 ## Install
 
 1. Unzip. You get a folder **KEK Maps**.
 2. Put it in `Steam\steamapps\common\Sid Meier's Civilization V\Assets\Maps\`
-   so you have `Assets\Maps\KEK Maps\MirrorSkirmish_v2.3.lua` and so on.
+   so you have `Assets\Maps\KEK Maps\MirrorSkirmish_v2.4.lua` and so on.
 3. Start Civ V. The maps are in the map list.
 
 **Every player in the game needs the same files.**
 
-Every file and every map name carries the bundle version (`MirrorSkirmish_v2.3.lua` = "Mirror Map: Skirmish 2.3"). Different versions can sit side by side; in the lobby, pick a map with the same version number for everyone.
+Every file and every map name carries the bundle version (`MirrorSkirmish_v2.4.lua` = "Mirror Map: Skirmish 2.4"). Different versions can sit side by side; in the lobby, pick a map with the same version number for everyone.
 
 ## The maps
 
@@ -35,17 +35,19 @@ Every file and every map name carries the bundle version (`MirrorSkirmish_v2.3.l
 |---|---|
 | KEK Archipelago | Archipelago where every capital gets the same food, luxuries and strategic resources. |
 | KEK Large Islands | The game's Large Islands made fair: everyone starts alone on an own island of the same size, away from the poles. |
-| Vanilla Pangaea v1.0 Reroll stringy maps 2.3 | Vanilla Pangaea v1.0 (the game's Pangaea with Coal and Aluminium for every capital) exactly as it is, except that a bad continent is thrown away and rolled again. See below. |
-| KEK BitMoreFairPangea 2.3 | The game's Pangaea made fairer: players spaced out, no hopeless or runaway starts, no 1-tile land bridges, city states spread out. **Recommended: 4 Billion Years, Land -10%.** See below. |
+| Vanilla Pangaea v1.0 Reroll stringy maps 2.4 | Vanilla Pangaea v1.0 (the game's Pangaea with Coal and Aluminium for every capital) exactly as it is, except that a bad continent is thrown away and rolled again. See below. |
+| KEK BitMoreFairPangea 2.4 | The game's Pangaea made fairer: players spaced out, no hopeless or runaway starts, no 1-tile land bridges, city states spread out. **Recommended: 4 Billion Years, Land -10%.** See below. |
 
 
-**For KEK Mod's game stats (all maps):** each player's regional luxury (the luxury type the map gave their region) is saved in the game as `KEKLUX:RESOURCE_X` in the player's script data, so the stats read it instead of guessing it from the tiles. The maps themselves are the same as in 2.2.
+**For KEK Mod's game stats (all maps):** each player's regional luxury (the luxury type the map gave their region) is saved in the game as `KEKLUX:RESOURCE_X` in the player's script data, so the stats read it instead of guessing it from the tiles.
 
 Every map has its options on the game setup screen (map size, land, hills, resources, ...).
 
+**Mirror maps, new in 2.4:** both sides now get the same amount of every strategic resource. Before, a deposit could be 6 Iron on one side and 2 on the other (Skirmish, KEK Archipelago, East vs West and Ring). The other maps are the same as in 2.3.
+
 **City states (all maps):** a city state has at most 1 luxury within 3 tiles (Mercantile ones 2), and a "City states" option: Poor (at most 1 food resource nearby) / Game's normal / Not terrible (at least 3 food resources within 2 tiles) / Good (3 extra food resources; 2 if on the coast or fresh water, 1 if both; never less than Not terrible).
 
-## KEK BitMoreFairPangea 2.3
+## KEK BitMoreFairPangea 2.4
 
 The game's own Pangaea, made fairer: starts still differ, but none are hopeless and none run away.
 
@@ -70,9 +72,9 @@ The game's own Pangaea, made fairer: starts still differ, but none are hopeless 
 * **No big bare areas:** bare tundra / desert / plains stretches are broken up; flat desert never more than 3 tiles together; no plains within 3 tiles of snow.
 * **Strategic Balance:** Horses, Iron, Coal and Aluminium within 3 tiles of every capital.
 
-## Vanilla Pangaea v1.0 Reroll stringy maps 2.3
+## Vanilla Pangaea v1.0 Reroll stringy maps 2.4
 
-File `VanillaPangaeaRerollStringy_v2.3.lua` (called "Reroll snakey maps" without a version number before 2.3). It needs no other files.
+File `VanillaPangaeaRerollStringy_v2.4.lua` (called "Reroll snakey maps" without a version number before 2.3). It needs no other files.
 
 Vanilla Pangaea v1.0 by Fish (the game's Pangaea; Strategic Balance also gives every capital Coal and Aluminium), unchanged, except for one thing: when the continent comes out bad, the map script throws it away and makes a new one. Nothing is filled in or reshaped; every map you get is an ordinary Vanilla Pangaea map.
 
